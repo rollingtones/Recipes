@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recipes to Safeway Cart</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Recipes &rarr; Safeway Cart</h1>
+    <p class="tagline">AI-assisted meal planning that stocks your cart.</p>
+  </header>
+
+  <main>
+    <section id="generate-panel" class="panel">
+      <h2>Generate a recipe</h2>
+      <form id="generate-form">
+        <input id="gen-prompt" type="text" placeholder="e.g. Thai red curry with shrimp" required />
+        <input id="gen-servings" type="number" min="1" max="12" value="4" />
+        <button type="submit">Generate with Claude</button>
+      </form>
+    </section>
+
+    <section id="recipes-panel" class="panel">
+      <h2>Recipes</h2>
+      <ul id="recipe-list"></ul>
+    </section>
+
+    <section id="recipe-detail" class="panel hidden">
+      <h2 id="detail-name"></h2>
+      <p id="detail-desc"></p>
+      <p><strong>Servings:</strong> <span id="detail-servings"></span></p>
+      <h3>Ingredients</h3>
+      <ul id="detail-ingredients"></ul>
+      <h3>Instructions</h3>
+      <pre id="detail-instructions"></pre>
+      <button id="match-btn">Find at Safeway</button>
+    </section>
+
+    <section id="match-panel" class="panel hidden">
+      <h2>Pick products</h2>
+      <p class="hint">Select the product you want for each ingredient, then push the whole list to your Safeway cart.</p>
+      <div id="match-list"></div>
+      <button id="cart-btn">Add selected to Safeway cart</button>
+      <div id="cart-result"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
